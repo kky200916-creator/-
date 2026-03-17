@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>오늘 뭐먹지 룰렛</title>
+    <meta name="color-scheme" content="light dark" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div>
+          <h1 class="title">오늘 뭐먹지 룰렛</h1>
+          <p class="subtitle">메뉴를 추가/삭제하고 룰렛을 돌려보세요.</p>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="wheelCard" aria-label="룰렛">
+          <div class="wheelWrap">
+            <div class="pointer" aria-hidden="true"></div>
+            <canvas
+              id="wheel"
+              width="640"
+              height="640"
+              aria-label="메뉴 룰렛"
+              tabindex="0"
+            ></canvas>
+          </div>
+
+          <div class="controls">
+            <button id="spinBtn" class="btn btnPrimary" type="button">
+              돌리기
+            </button>
+            <button id="resetAngleBtn" class="btn btnGhost" type="button">
+              각도 초기화
+            </button>
+          </div>
+
+          <p class="kbdHint">
+            단축키: <kbd>Space</kbd>/<kbd>Enter</kbd> = 돌리기, <kbd>R</kbd> = 각도 초기화
+          </p>
+
+          <div class="result" aria-live="polite">
+            <div class="resultLabel">결과</div>
+            <div id="resultText" class="resultText">아직 안 돌렸어요.</div>
+          </div>
+        </section>
+
+        <aside class="panel" aria-label="메뉴 편집">
+          <h2 class="panelTitle">메뉴 편집</h2>
+
+          <form id="addForm" class="addForm">
+            <label class="srOnly" for="newItem">메뉴 추가</label>
+            <input
+              id="newItem"
+              name="newItem"
+              class="input"
+              type="text"
+              placeholder="예: 김치찌개"
+              autocomplete="off"
+              maxlength="30"
+              required
+            />
+            <button class="btn btnPrimary" type="submit">추가</button>
+          </form>
+
+          <div class="panelActions">
+            <button id="restoreDefaultsBtn" class="btn btnDanger" type="button">
+              기본값으로 복원
+            </button>
+            <div class="count">
+              총 <span id="countText">0</span>개
+            </div>
+          </div>
+
+          <ul id="menuList" class="menuList" aria-label="메뉴 목록"></ul>
+
+          <p id="hint" class="hint" role="status" aria-live="polite"></p>
+        </aside>
+      </main>
+
+      <footer class="footer">
+        <span>로컬 저장됨: 브라우저 저장소(localStorage)</span>
+      </footer>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
+
